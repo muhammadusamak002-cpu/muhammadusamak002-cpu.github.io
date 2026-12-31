@@ -303,16 +303,16 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      border-bottom: 1px solid #f0dbe4;
       background: #fff;
+      box-shadow: 0 4px 20px rgba(15, 31, 58, 0.08);
     }
 
     .header-bar {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       max-width: 1240px;
-      min-height: 76px;
+      min-height: 74px;
       margin: 0 auto;
       padding: 0 40px;
     }
@@ -344,121 +344,117 @@
     .menu {
       display: flex;
       flex: 1;
-      align-items: center;
       justify-content: center;
       gap: 2px;
     }
 
     .menu > a,
-    .menu-products > a {
-      padding: 10px 6px;
-      border-radius: 8px;
-      font-size: 14px;
+    .drop-button {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 44px;
+      padding: 8px 11px;
+      border: 0;
+      border-radius: 22px;
+      background: none;
+      font-size: 15px;
       font-weight: 600;
       text-decoration: none;
       white-space: nowrap;
     }
 
     .menu > a:hover,
-    .menu-products > a:hover {
-      background: #fceef4;
-    }
-
-    .menu a[aria-current="true"] {
-      box-shadow: inset 0 -3px #e91e63;
-      border-radius: 8px 8px 0 0;
-    }
-
-    .menu-products {
-      display: flex;
-      align-items: center;
-    }
-
-    .menu-arrow {
-      display: grid;
-      place-items: center;
-      width: 30px;
-      height: 44px;
-      margin-left: -8px;
-      padding: 0;
-      border: 0;
-      border-radius: 8px;
-      background: none;
-    }
-
-    .menu-arrow .icon {
-      width: 17px;
-      transition: transform 0.2s;
-    }
-
-    .menu-arrow[aria-expanded="true"] .icon {
-      transform: rotate(180deg);
-    }
-
-    /* The big list of products that opens under the menu */
-    .mega {
-      position: absolute;
-      top: 100%;
-      left: 50%;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      width: min(1160px, calc(100vw - 40px));
-      padding: 18px;
-      border-radius: 0 0 20px 20px;
-      background: #fff;
-      box-shadow: 0 30px 50px rgba(15, 31, 58, 0.2);
-      transform: translateX(-50%);
-    }
-
-    .mega a {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-height: 72px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-weight: 600;
-      line-height: 1.25;
-      text-decoration: none;
-    }
-
-    .mega a:hover {
+    .drop-button:hover,
+    .menu > a[aria-current="true"],
+    .drop-button.current {
       background: #fcdce8;
     }
 
-    .mega .icon {
+    .drop-button .icon {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s;
+    }
+
+    .drop-button[aria-expanded="true"] .icon {
+      transform: rotate(180deg);
+    }
+
+    .drop {
+      position: relative;
+    }
+
+    .drop-list {
+      position: absolute;
+      top: calc(100% + 15px);
+      left: 0;
+      width: 330px;
+      padding: 12px;
+      border-radius: 0 0 22px 22px;
+      background: #fff;
+      box-shadow: 0 26px 46px rgba(15, 31, 58, 0.2);
+    }
+
+    .drop-wide {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 640px;
+    }
+
+    .drop-list a {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 0 12px;
+      align-items: center;
+      min-height: 60px;
+      padding: 9px 10px;
+      border-radius: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .drop-list a:hover {
+      background: #fceef4;
+    }
+
+    .drop-list .icon {
+      width: 44px;
+      height: 44px;
+      padding: 11px;
+      border-radius: 50%;
+      background: #fcdce8;
       color: #b3124a;
     }
 
     .menu-button {
       display: none;
-      min-height: 44px;
-      padding: 0 14px;
-      border: 1.5px solid #dcc3cf;
-      border-radius: 10px;
-      background: #fff;
-      font-weight: 600;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #fcdce8;
     }
 
     .header .button {
       min-height: 46px;
-      padding: 8px 18px;
+      padding: 8px 20px;
+      border-radius: 23px;
       font-size: 15px;
       white-space: nowrap;
     }
 
-    @media (max-width: 1230px) {
-      .header-bar {
-        gap: 10px;
-      }
-
+    @media (max-width: 1180px) {
       .logo {
         margin-right: auto;
       }
 
       .menu-button {
-        display: block;
+        display: grid;
+        order: 3;
       }
 
       .menu {
@@ -467,11 +463,11 @@
         left: 0;
         right: 0;
         display: none;
-        max-height: calc(100vh - 130px);
-        padding: 12px 40px 24px;
+        max-height: calc(100vh - 120px);
+        padding: 12px 20px 24px;
         overflow-y: auto;
         background: #fff;
-        box-shadow: 0 30px 40px rgba(15, 31, 58, 0.2);
+        box-shadow: 0 26px 40px rgba(15, 31, 58, 0.2);
       }
 
       .menu.open {
@@ -479,41 +475,20 @@
       }
 
       .menu > a,
-      .menu-products > a {
-        display: block;
-        flex: 1;
-        padding: 12px 4px;
-        border-radius: 0;
-        font-size: 16px;
-      }
-
-      .menu a[aria-current="true"] {
-        border-radius: 0;
-      }
-
-      .menu-products {
-        flex-wrap: wrap;
-      }
-
-      .menu-arrow {
-        width: 52px;
-        margin: 0;
-        background: #fceef4;
-      }
-
-      .mega {
-        position: static;
-        flex: none;
-        grid-template-columns: 1fr 1fr;
+      .drop-button {
+        justify-content: space-between;
         width: 100%;
-        padding: 6px 0;
-        box-shadow: none;
-        transform: none;
+        min-height: 52px;
+        font-size: 17px;
       }
 
-      .mega a {
-        min-height: 54px;
-        padding: 8px 6px;
+      .drop-list {
+        position: static;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: auto;
+        padding: 4px 0 12px;
+        box-shadow: none;
       }
     }
 
@@ -523,43 +498,37 @@
         padding: 0 20px;
       }
 
-      .menu {
-        padding: 10px 20px 20px;
+      .header .button-line {
+        display: none;
       }
     }
 
     @media (max-width: 480px) {
-      .header-bar {
-        gap: 7px;
-        padding: 0 12px;
+      .drop-list {
+        grid-template-columns: 1fr;
       }
 
       .logo {
-        gap: 5px;
+        gap: 6px;
       }
 
       .logo-word {
-        font-size: 23px;
+        font-size: 24px;
       }
 
-      /* No room for .com next to the buttons */
-      .header .logo-word b {
-        display: none;
-      }
-
-      .logo svg {
-        width: 28px;
-        height: 27px;
-      }
-
-      .menu-button {
-        padding: 0 9px;
-        font-size: 15px;
+      .header-bar {
+        gap: 8px;
+        padding: 0 12px;
       }
 
       .header .button {
-        padding: 6px 10px;
-        font-size: 15px;
+        padding: 8px 14px;
+        font-size: 14px;
+      }
+
+      .logo svg {
+        width: 31px;
+        height: 29px;
       }
     }
 
@@ -4094,6 +4063,10 @@
       <symbol id="icon-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2M4 13h3v6H4zM17 13h3v6h-3zM19 19q0 3-6 3"/></symbol>
       <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
       <symbol id="icon-tick" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol>
+      <symbol id="icon-cake" viewBox="0 0 24 24"><path d="M4 20h16v-8H4zM4 15q2 2 4 0 2 2 4 0 2 2 4 0 2 2 4 0M12 12V8M12 5v.01"/></symbol>
+      <symbol id="icon-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></symbol>
+      <symbol id="icon-case" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM9 8V4h6v4M3 13h18"/></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
       <symbol id="icon-pot" viewBox="0 0 24 24"><path d="M4 10h16v6a4 4 0 01-4 4H8a4 4 0 01-4-4zM2 10h20M9 6V3M15 6V3"/></symbol>
       <!-- Sample brand and sample cake, used in the pictures -->
       <symbol id="logo-shireen" width="74" height="74" viewBox="0 0 74 74">
@@ -4122,15 +4095,23 @@
     <div class="header-bar">
       <a class="logo" href="#home">
         <svg viewBox="0 0 820 770" aria-hidden="true"><use href="#logo"/></svg>
-        <span class="logo-word">karobarik<b>.com</b></span>
+        <span class="logo-word">karobarik</span>
       </a>
 
       <nav class="menu" id="menu" aria-label="Main">
-        <a href="#industries">Your business</a>
-        <div class="menu-products">
-          <a href="#products">Products</a>
-          <button class="menu-arrow" id="mega-button" type="button" aria-expanded="false" aria-controls="mega" aria-label="Show all products"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
-          <div class="mega" id="mega" hidden>
+        <div class="drop">
+          <button class="drop-button" type="button" aria-expanded="false">Your business <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          <div class="drop-list" hidden>
+            <a href="#zero"><svg class="icon" aria-hidden="true"><use href="#icon-bulb"/></svg> Start from zero</a>
+            <a href="#industries-bakery"><svg class="icon" aria-hidden="true"><use href="#icon-cake"/></svg> Bakeries and sweets</a>
+            <a href="#industries-food"><svg class="icon" aria-hidden="true"><use href="#icon-pot"/></svg> Restaurants and cafes</a>
+            <a href="#industries-online"><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg> Online stores</a>
+            <a href="#industries-service"><svg class="icon" aria-hidden="true"><use href="#icon-case"/></svg> Services and enterprise</a>
+          </div>
+        </div>
+        <div class="drop">
+          <button class="drop-button" type="button" aria-expanded="false">Products <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          <div class="drop-list drop-wide" hidden>
             <a href="#products-erp"><svg class="icon" aria-hidden="true"><use href="#icon-erp"/></svg> ERP</a>
             <a href="#products-fbr"><svg class="icon" aria-hidden="true"><use href="#icon-fbr"/></svg> FBR billing</a>
             <a href="#products-voice"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg> Voice agent</a>
@@ -4139,18 +4120,25 @@
             <a href="#products-customers"><svg class="icon" aria-hidden="true"><use href="#icon-person"/></svg> Customers</a>
             <a href="#products-reports"><svg class="icon" aria-hidden="true"><use href="#icon-report"/></svg> Reports</a>
             <a href="#products-agents"><svg class="icon" aria-hidden="true"><use href="#icon-agent"/></svg> AI agents</a>
+            <a href="#products"><svg class="icon" aria-hidden="true"><use href="#icon-shop"/></svg> All products</a>
+            <a href="#studio"><svg class="icon" aria-hidden="true"><use href="#icon-pen"/></svg> Creative studio</a>
           </div>
         </div>
-        <a href="#zero">Start from zero</a>
-        <a href="#studio">Creative studio</a>
         <a href="#demo">Live demo</a>
         <a href="#pricing">Pricing</a>
-        <a href="#process">How it works</a>
-        <a href="#about">About</a>
+        <div class="drop">
+          <button class="drop-button" type="button" aria-expanded="false">Company <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          <div class="drop-list" hidden>
+            <a href="#process"><svg class="icon" aria-hidden="true"><use href="#icon-flag"/></svg> How it works</a>
+            <a href="#about"><svg class="icon" aria-hidden="true"><use href="#icon-person"/></svg> About</a>
+            <a href="#book"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg> Contact</a>
+          </div>
+        </div>
       </nav>
 
-      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <a class="button button-line" href="#check">Business check</a>
       <a class="button" href="#book">Book a demo</a>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg></button>
     </div>
   </header>
   <!-- ==================== 2. HEADER : END ==================== -->
@@ -6444,12 +6432,16 @@
 
     const menu = document.getElementById('menu');
     const menuButton = document.getElementById('menu-button');
-    const mega = document.getElementById('mega');
-    const megaButton = document.getElementById('mega-button');
+    const dropButtons = document.querySelectorAll('.drop-button');
 
-    function closeMega() {
-      mega.hidden = true;
-      megaButton.setAttribute('aria-expanded', false);
+    // Closes every list in the menu, except the one that is given.
+    function closeDrops(except) {
+      dropButtons.forEach(function (button) {
+        if (button !== except) {
+          button.setAttribute('aria-expanded', false);
+          button.nextElementSibling.hidden = true;
+        }
+      });
     }
 
     menuButton.addEventListener('click', function () {
@@ -6457,13 +6449,17 @@
       menuButton.setAttribute('aria-expanded', isOpen);
     });
 
-    // The small arrow opens the list of all products.
-    megaButton.addEventListener('click', function () {
-      mega.hidden = !mega.hidden;
-      megaButton.setAttribute('aria-expanded', !mega.hidden);
+    dropButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        const list = button.nextElementSibling;
+
+        closeDrops(button);
+        list.hidden = !list.hidden;
+        button.setAttribute('aria-expanded', !list.hidden);
+      });
     });
 
-    // Close both after a link is chosen, or after a click somewhere else.
+    // Close after a link is chosen, or after a click somewhere else.
     document.addEventListener('click', function (event) {
       const isLink = event.target.closest('#menu a');
 
@@ -6471,15 +6467,17 @@
         menu.classList.remove('open');
         menuButton.setAttribute('aria-expanded', false);
       }
-      if (isLink || !event.target.closest('.menu-products')) {
-        closeMega();
+      if (isLink || !event.target.closest('.drop')) {
+        closeDrops();
       }
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !mega.hidden) {
-        closeMega();
-        megaButton.focus();
+      const openButton = document.querySelector('.drop-button[aria-expanded="true"]');
+
+      if (event.key === 'Escape' && openButton) {
+        closeDrops();
+        openButton.focus();
       }
     });
 
@@ -6764,7 +6762,7 @@
     // Every page is a div with the class "page". The address decides which one is open:
     // #products opens page-products, #products-fbr opens the FBR tab on it.
     const pages = document.querySelectorAll('.page');
-    const menuLinks = document.querySelectorAll('#menu > a, .menu-products > a');
+    const menuLinks = document.querySelectorAll('#menu a');
     let openPage = 'home';
 
     function showPage() {
@@ -6785,6 +6783,12 @@
 
       menuLinks.forEach(function (link) {
         link.setAttribute('aria-current', link.getAttribute('href') === '#' + name);
+      });
+
+      // Colour the menu button that holds the open page.
+      dropButtons.forEach(function (button) {
+        const hasPage = button.nextElementSibling.querySelector(`a[href="#${name}"], a[href^="#${name}-"]`);
+        button.classList.toggle('current', hasPage !== null);
       });
 
       if (name === 'products') {
