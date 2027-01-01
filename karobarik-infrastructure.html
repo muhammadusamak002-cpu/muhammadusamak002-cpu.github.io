@@ -557,28 +557,40 @@
       font-weight: 500;
     }
 
-    .group-button {
+    /* One group: its name opens its page, the arrow opens its list. */
+    .group-row {
       display: grid;
-      grid-template-columns: 44px 1fr 16px;
-      gap: 12px;
+      grid-template-columns: 1fr 32px;
       align-items: center;
-      width: 100%;
-      min-height: 56px;
-      padding: 6px 10px;
-      border: 0;
       border-radius: 14px;
-      background: none;
-      font-weight: 700;
-      line-height: 1.3;
-      text-align: left;
     }
 
-    .group-button:hover,
-    .group-button[aria-expanded="true"] {
+    .group-row a {
+      min-height: 56px;
+      padding: 6px 4px 6px 10px;
+    }
+
+    .group-row:hover,
+    .group-row.open {
       background: #eff1f8;
     }
 
-    .group-button .icon:last-child {
+    .group-button {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: none;
+    }
+
+    .group-button:hover {
+      background: #c9ecea;
+    }
+
+    .group-button .icon {
       width: 16px;
       height: 16px;
       padding: 0;
@@ -681,11 +693,11 @@
         margin: 4px 0 8px;
       }
 
-      .group-button .icon:last-child {
+      .group-button .icon {
         transform: none;
       }
 
-      .group-button[aria-expanded="true"] .icon:last-child {
+      .group-button[aria-expanded="true"] .icon {
         transform: rotate(180deg);
       }
     }
@@ -2855,6 +2867,16 @@
       height: 290px;
     }
 
+    /* Groups without food show their own icon here */
+    .page-top > .top-icon {
+      fill: none;
+      stroke: #00998f;
+      stroke-width: 1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.45;
+    }
+
     .page-top > .dish:first-child {
       left: max(-150px, calc(50vw - 850px));
     }
@@ -3607,18 +3629,22 @@
 
     /* ==================== PAGE 5. YOUR BUSINESS : START ==================== */
 
+    /* One card for every business of the group. A short last row stays in the middle. */
     .industry-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 16px;
-      margin-top: 42px;
+      margin-top: 36px;
     }
 
     .industry-tabs a {
       display: grid;
+      flex: 0 0 calc(25% - 12px);
+      align-content: start;
       justify-items: center;
-      gap: 16px;
-      padding: 30px 14px;
+      gap: 14px;
+      padding: 24px 14px;
       border-radius: 26px;
       background: #fff;
       box-shadow: 0 10px 28px rgba(12, 38, 70, 0.1);
@@ -3627,11 +3653,22 @@
       line-height: 1.3;
       text-align: center;
       text-decoration: none;
+      transition: transform 0.2s;
+    }
+
+    .industry-tabs a:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Groups with five or six businesses fit in one row. */
+    .industry-tabs.one-row a {
+      flex: 1 1 0;
+      font-size: 16px;
     }
 
     .industry-tabs .icon-round {
-      width: 84px;
-      height: 84px;
+      width: 76px;
+      height: 76px;
     }
 
     .industry-tabs .icon {
@@ -3655,6 +3692,7 @@
     }
 
     .industry-problem {
+      position: relative;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -3672,18 +3710,47 @@
     }
 
     .industry-problem .icon {
+      display: block;
       width: 90px;
       height: 90px;
-      margin-top: auto;
-      padding-top: 24px;
+      margin-left: auto;
       color: #00b0a4;
       stroke-width: 1.2;
     }
 
+    /* The button stands at the bottom left, the picture in the bottom right corner. */
+    .industry-problem .button {
+      align-self: start;
+      margin-top: auto;
+      border-color: #fff;
+    }
+
+    .industry-problem p {
+      margin-bottom: 90px;
+    }
+
+    .industry-problem .button:hover {
+      background: #fff;
+      color: #0c2646;
+    }
+
+    #industry-picture {
+      position: absolute;
+      right: 28px;
+      bottom: 28px;
+    }
+
     .industry-problem .dish {
-      width: 190px;
-      height: 190px;
-      margin: auto -60px -70px auto;
+      width: 150px;
+      height: 150px;
+      margin: 0 -83px -88px 0;
+    }
+
+    @media (max-width: 1000px) {
+      .industry-problem .icon {
+        width: 56px;
+        height: 56px;
+      }
     }
 
     .industry-panel h3 {
@@ -3703,12 +3770,15 @@
 
     @media (max-width: 860px) {
       .industry-tabs {
-        grid-template-columns: 1fr 1fr;
         gap: 10px;
+        margin-top: 26px;
       }
 
-      .industry-tabs a {
-        padding: 18px 10px;
+      .industry-tabs a,
+      .industry-tabs.one-row a {
+        flex: 0 0 calc(50% - 5px);
+        gap: 10px;
+        padding: 16px 8px;
         font-size: 15px;
       }
 
@@ -3729,6 +3799,10 @@
 
       .industry-problem .icon {
         display: none;
+      }
+
+      .industry-problem p {
+        margin-bottom: 56px;
       }
     }
 
@@ -5219,6 +5293,29 @@
       <symbol id="tone-pin" viewBox="0 0 24 24"><path d="M12 21q-7-8-7-12a7 7 0 0114 0q0 4-7 12z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M12 21q-7-8-7-12a7 7 0 0114 0q0 4-7 12zM12 7a2 2 0 100 4 2 2 0 000-4"/></symbol>
       <symbol id="tone-pot" viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 01-16 0z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M4 11h16a8 8 0 01-16 0zM2 11h2M20 11h2M9 21h6M9 3q-1.5 2 0 4M13 3q-1.5 2 0 4"/></symbol>
       <symbol id="tone-building" viewBox="0 0 24 24"><path d="M10 16h4v5h-4z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M5 21V3h14v18M2 21h20M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-5h4v5"/></symbol>
+      <symbol id="tone-burger" viewBox="0 0 24 24"><path d="M4 10a8 6 0 0116 0z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M4 10a8 6 0 0116 0zM3 13.5q2.2 2 4.5 0t4.5 0 4.5 0 4.5 0M4 17h16v1a2 2 0 01-2 2H6a2 2 0 01-2-2zM9 7h.01M13 6.5h.01"/></symbol>
+      <symbol id="tone-chef" viewBox="0 0 24 24"><path d="M7 14h10v6H7z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M7 14a4.5 4.5 0 010-8.5 5.5 5.5 0 0110 0A4.5 4.5 0 0117 14v6H7zM7 17h10"/></symbol>
+      <symbol id="tone-cloche" viewBox="0 0 24 24"><path d="M4 16a8 8 0 0116 0z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M4 16a8 8 0 0116 0zM2 19h20M12 8V5.5M10.5 5.5h3"/></symbol>
+      <symbol id="tone-icecream" viewBox="0 0 24 24"><path d="M7 11l5 11 5-11z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M7 11a5 5 0 1110 0zM7 11l5 11 5-11M9.5 11l4 7M14.5 11l-4 7"/></symbol>
+      <symbol id="tone-cart" viewBox="0 0 24 24"><path d="M6 7h15l-2 8H8z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M2 4h3l3 11h11l2-8H6M9 20h.01M18 20h.01"/></symbol>
+      <symbol id="tone-basket" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M3 10h18l-2 10H5zM8 10l3-6M16 10l-3-6M9 13.5v3M12 13.5v3M15 13.5v3"/></symbol>
+      <symbol id="tone-pill" viewBox="0 0 24 24"><path d="M12 7l5 5-4.5 4.5a3.5 3.5 0 01-5-5z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M4.5 14.5l10-10a3.5 3.5 0 015 5l-10 10a3.5 3.5 0 01-5-5zM9.5 9.5l5 5"/></symbol>
+      <symbol id="tone-shirt" viewBox="0 0 24 24"><path d="M8 3l-6 4 2 4 3-1v11h10V10l3 1 2-4-6-4a4 4 0 01-8 0z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M8 3l-6 4 2 4 3-1v11h10V10l3 1 2-4-6-4a4 4 0 01-8 0z"/></symbol>
+      <symbol id="tone-tv" viewBox="0 0 24 24"><path d="M3 5h18v12H3z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M3 5h18v12H3zM8 21h8M10 17v4M14 17v4M7 9h4"/></symbol>
+      <symbol id="tone-lipstick" viewBox="0 0 24 24"><path d="M8 12h8v9H8z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M8 12h8v9H8zM9.5 12V6l5-3v9M8 16h8"/></symbol>
+      <symbol id="tone-boxes" viewBox="0 0 24 24"><path d="M3 13h8v8H3z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M3 13h8v8H3zM13 13h8v8h-8zM8 3h8v8H8zM7 13v3M17 13v3M12 3v3"/></symbol>
+      <symbol id="tone-jar" viewBox="0 0 24 24"><path d="M6 11h12v6H6z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M7 3h10v4H7zM8 7q-2 1-2 4v8a2 2 0 002 2h8a2 2 0 002-2v-8q0-3-2-4M6 11h12M6 17h12"/></symbol>
+      <symbol id="tone-spool" viewBox="0 0 24 24"><path d="M8 7h8v10H8z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M5 3h14v4H5zM5 17h14v4H5zM8 7v10M16 7v10M8 11l8-2M8 15l8-2M16 15q5 0 5-5"/></symbol>
+      <symbol id="tone-chair" viewBox="0 0 24 24"><path d="M6 12h12v4H6z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M7 12V4h10v8M6 12h12v4H6zM7 16v5M17 16v5M7 7.5h10"/></symbol>
+      <symbol id="tone-printer" viewBox="0 0 24 24"><path d="M4 9h16v8H4z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M7 9V3h10v6M4 9h16v8h-3M7 17H4V9M7 14h10v7H7zM16.5 11.5h.01"/></symbol>
+      <symbol id="tone-bottle" viewBox="0 0 24 24"><path d="M7 13h10v5H7z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M10 3h6M12 3v4M9 7h6q2 2 2 4v10H7V11q0-2 2-4zM7 13h10M7 18h10"/></symbol>
+      <symbol id="tone-factory" viewBox="0 0 24 24"><path d="M3 13l6-4v4l6-4v4l6-4v12H3z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M3 21V13l6-4v4l6-4v4l6-4v12zM7 17h2M12 17h2M17 17h1M4 10V3h3v5"/></symbol>
+      <symbol id="tone-gear" viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M12 8a4 4 0 100 8 4 4 0 000-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2M12 5a7 7 0 100 14 7 7 0 000-14"/></symbol>
+      <symbol id="tone-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M2 16V6h12v10H9M14 9h4l4 4v3h-2M4 16H2M14 16h1M6.5 19a2.5 2.5 0 100-5 2.5 2.5 0 000 5M17.5 19a2.5 2.5 0 100-5 2.5 2.5 0 000 5"/></symbol>
+      <symbol id="tone-warehouse" viewBox="0 0 24 24"><path d="M7 12h10v9H7z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M3 21V9l9-6 9 6v12M7 21v-9h10v9M7 15h10M7 18h10"/></symbol>
+      <symbol id="tone-globe" viewBox="0 0 24 24"><path d="M12 3c-5 5-5 13 0 18 5-5 5-13 0-18z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M12 21a9 9 0 100-18 9 9 0 000 18M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18z"/></symbol>
+      <symbol id="tone-wrench" viewBox="0 0 24 24"><path d="M14 4a5 5 0 00-4 7l-7 7 3 3 7-7a5 5 0 007-6l-3 3-3-1-1-3z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M14.5 3.5a5.5 5.5 0 00-5 7.5L3 17.5 6.5 21l6.5-6.5a5.5 5.5 0 007.5-6.5l-3.5 3-3-1-1-3z"/></symbol>
+      <symbol id="tone-car" viewBox="0 0 24 24"><path d="M3 12h18v5H3z" fill="currentColor" fill-opacity="0.25" stroke="none"/><path d="M3 17v-5l2-6h14l2 6v5zM3 12h18M5 17v3M19 17v3M7 14.5h1M16 14.5h1"/></symbol>
       <!-- Sample brand, used in the pictures -->
       <symbol id="logo-restaurant" width="74" height="74" viewBox="0 0 74 74">
         <circle cx="37" cy="37" r="37" fill="#00b0a4"/>
@@ -5386,75 +5483,96 @@
             <a href="#zero"><svg class="icon" aria-hidden="true"><use href="#icon-bulb"/></svg> <span>Zero to Start <small>New Business Setup</small></span></a>
 
             <!-- Food and Hospitality -->
-            <button class="group-button" type="button" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="#icon-pot"/></svg> Food &amp; Hospitality <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <div class="group-row open">
+              <a href="#industries-food"><svg class="icon" aria-hidden="true"><use href="#icon-pot"/></svg> Food &amp; Hospitality</a>
+              <button class="group-button" type="button" aria-expanded="true" aria-label="Show the list of Food &amp; Hospitality"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            </div>
             <div class="group-list">
-              <a href="#industries-food">Restaurant &amp; Cafe</a>
-              <a href="#industries-bakery">Bakery &amp; Sweets</a>
-              <a href="#industries-food">Fast Food &amp; QSR</a>
-              <a href="#industries-food">Cloud Kitchen</a>
-              <a href="#industries-food">Catering &amp; Event Management</a>
-              <a href="#industries-food">Ice Cream &amp; Dessert Shops</a>
+              <a href="#industries-food-restaurant">Restaurant &amp; Cafe</a>
+              <a href="#industries-food-bakery">Bakery &amp; Sweets</a>
+              <a href="#industries-food-fastfood">Fast Food &amp; QSR</a>
+              <a href="#industries-food-cloudkitchen">Cloud Kitchen</a>
+              <a href="#industries-food-catering">Catering &amp; Event Management</a>
+              <a href="#industries-food-icecream">Ice Cream &amp; Dessert Shops</a>
             </div>
 
             <!-- Retail and Wholesale -->
-            <button class="group-button" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-shop"/></svg> Retail &amp; Wholesale <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <div class="group-row">
+              <a href="#industries-retail"><svg class="icon" aria-hidden="true"><use href="#icon-shop"/></svg> Retail &amp; Wholesale</a>
+              <button class="group-button" type="button" aria-expanded="false" aria-label="Show the list of Retail &amp; Wholesale"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            </div>
             <div class="group-list" hidden>
-              <a href="#book" data-type="Something else">Small &amp; General Store</a>
-              <a href="#book" data-type="Something else">Supermarket &amp; Departmental Store</a>
-              <a href="#book" data-type="Something else">Grocery Store</a>
-              <a href="#book" data-type="Something else">Pharmacy &amp; Medical Store</a>
-              <a href="#book" data-type="Something else">Garments &amp; Clothing Store</a>
-              <a href="#book" data-type="Something else">Electronics Store</a>
-              <a href="#book" data-type="Something else">Cosmetics &amp; Beauty Store</a>
-              <a href="#book" data-type="Something else">Mobile &amp; Accessories Shop</a>
+              <a href="#industries-retail-generalstore">Small &amp; General Store</a>
+              <a href="#industries-retail-supermarket">Supermarket &amp; Departmental Store</a>
+              <a href="#industries-retail-grocery">Grocery Store</a>
+              <a href="#industries-retail-pharmacy">Pharmacy &amp; Medical Store</a>
+              <a href="#industries-retail-garments">Garments &amp; Clothing Store</a>
+              <a href="#industries-retail-electronics">Electronics Store</a>
+              <a href="#industries-retail-cosmetics">Cosmetics &amp; Beauty Store</a>
+              <a href="#industries-retail-mobileshop">Mobile &amp; Accessories Shop</a>
             </div>
 
             <!-- E-Commerce and Online Business -->
-            <button class="group-button" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-web"/></svg> E-Commerce &amp; Online Business <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <div class="group-row">
+              <a href="#industries-ecommerce"><svg class="icon" aria-hidden="true"><use href="#icon-web"/></svg> E-Commerce &amp; Online Business</a>
+              <button class="group-button" type="button" aria-expanded="false" aria-label="Show the list of E-Commerce &amp; Online Business"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            </div>
             <div class="group-list" hidden>
-              <a href="#industries-online">Online E-Commerce Store</a>
-              <a href="#industries-online">Social Commerce (Facebook &amp; Instagram)</a>
-              <a href="#industries-online">WhatsApp Ordering Business</a>
-              <a href="#industries-online">Dropshipping Business</a>
-              <a href="#industries-online">Online Wholesale Business</a>
+              <a href="#industries-ecommerce-onlinestore">Online E-Commerce Store</a>
+              <a href="#industries-ecommerce-socialcommerce">Social Commerce (Facebook &amp; Instagram)</a>
+              <a href="#industries-ecommerce-whatsappstore">WhatsApp Ordering Business</a>
+              <a href="#industries-ecommerce-dropshipping">Dropshipping Business</a>
+              <a href="#industries-ecommerce-onlinewholesale">Online Wholesale Business</a>
             </div>
 
             <!-- Manufacturing and Production -->
-            <button class="group-button" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg> Manufacturing &amp; Production <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <div class="group-row">
+              <a href="#industries-making"><svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg> Manufacturing &amp; Production</a>
+              <button class="group-button" type="button" aria-expanded="false" aria-label="Show the list of Manufacturing &amp; Production"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            </div>
             <div class="group-list" hidden>
-              <a href="#book" data-type="Something else">Food Production &amp; Manufacturing</a>
-              <a href="#book" data-type="Something else">Garments Manufacturing</a>
-              <a href="#book" data-type="Something else">Furniture Manufacturing</a>
-              <a href="#book" data-type="Something else">Packaging &amp; Printing</a>
-              <a href="#book" data-type="Something else">Cosmetics Manufacturing</a>
-              <a href="#book" data-type="Something else">Industrial Manufacturing</a>
-              <a href="#book" data-type="Something else">Assembly &amp; Production Units</a>
+              <a href="#industries-making-foodfactory">Food Production &amp; Manufacturing</a>
+              <a href="#industries-making-garmentsfactory">Garments Manufacturing</a>
+              <a href="#industries-making-furniture">Furniture Manufacturing</a>
+              <a href="#industries-making-packaging">Packaging &amp; Printing</a>
+              <a href="#industries-making-cosmeticsfactory">Cosmetics Manufacturing</a>
+              <a href="#industries-making-industrial">Industrial Manufacturing</a>
+              <a href="#industries-making-assembly">Assembly &amp; Production Units</a>
             </div>
 
             <!-- Distribution and Supply Chain -->
-            <button class="group-button" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg> Distribution &amp; Supply Chain <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <div class="group-row">
+              <a href="#industries-supply"><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg> Distribution &amp; Supply Chain</a>
+              <button class="group-button" type="button" aria-expanded="false" aria-label="Show the list of Distribution &amp; Supply Chain"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            </div>
             <div class="group-list" hidden>
-              <a href="#book" data-type="Something else">FMCG Distribution</a>
-              <a href="#book" data-type="Something else">Wholesale &amp; Distribution</a>
-              <a href="#book" data-type="Something else">Warehouse Management</a>
-              <a href="#book" data-type="Something else">Import &amp; Export Business</a>
-              <a href="#book" data-type="Something else">Stockist &amp; Dealership Management</a>
+              <a href="#industries-supply-fmcg">FMCG Distribution</a>
+              <a href="#industries-supply-wholesale">Wholesale &amp; Distribution</a>
+              <a href="#industries-supply-warehouse">Warehouse Management</a>
+              <a href="#industries-supply-importexport">Import &amp; Export Business</a>
+              <a href="#industries-supply-stockist">Stockist &amp; Dealership Management</a>
             </div>
 
             <!-- Services and Professional Businesses -->
-            <button class="group-button" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-case"/></svg> Services &amp; Professional Businesses <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <div class="group-row">
+              <a href="#industries-services"><svg class="icon" aria-hidden="true"><use href="#icon-case"/></svg> Services &amp; Professional Businesses</a>
+              <button class="group-button" type="button" aria-expanded="false" aria-label="Show the list of Services &amp; Professional Businesses"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            </div>
             <div class="group-list" hidden>
-              <a href="#industries-service">Digital Marketing Agency</a>
-              <a href="#industries-service">Software House &amp; IT Company</a>
-              <a href="#industries-service">Creative &amp; Design Agency</a>
-              <a href="#industries-service">Consultancy Business</a>
-              <a href="#industries-service">Repair &amp; Maintenance Services</a>
+              <a href="#industries-services-marketingagency">Digital Marketing Agency</a>
+              <a href="#industries-services-softwarehouse">Software House &amp; IT Company</a>
+              <a href="#industries-services-designagency">Creative &amp; Design Agency</a>
+              <a href="#industries-services-consultancy">Consultancy Business</a>
+              <a href="#industries-services-repair">Repair &amp; Maintenance Services</a>
             </div>
 
             <!-- Specialized Businesses -->
-            <button class="group-button" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-tag"/></svg> Specialized Businesses <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <div class="group-row">
+              <a href="#industries-special"><svg class="icon" aria-hidden="true"><use href="#icon-tag"/></svg> Specialized Businesses</a>
+              <button class="group-button" type="button" aria-expanded="false" aria-label="Show the list of Specialized Businesses"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            </div>
             <div class="group-list" hidden>
-              <a href="#book" data-type="Something else">Automobile &amp; Spare Parts</a>
+              <a href="#industries-special-auto">Automobile &amp; Spare Parts</a>
             </div>
           </div>
         </div>
@@ -6852,150 +6970,48 @@
 
 
     <!-- ==================== PAGE 5. YOUR BUSINESS : START ==================== -->
+    <!-- One page for every group: #industries-food, #industries-retail and so on.
+         The script fills it from the lists "businessGroups" and "businesses". -->
     <div class="page" id="page-industries" hidden>
 
-      <!-- ---------- Top and business types : START ---------- -->
-      <section class="page-top">
+      <!-- ---------- Top and business cards : START ---------- -->
+      <section class="page-top" id="industry-top">
         <div class="container">
           <div class="center">
-            <h1>What do you sell?</h1>
+            <h1 id="industry-group"></h1>
+            <p class="big-text">What do you sell? Pick your business.</p>
           </div>
-          <nav class="industry-tabs" id="industry-tabs" aria-label="Business types">
-            <a href="#industries-bakery"><span class="icon-round"><svg class="icon" aria-hidden="true"><use href="#tone-cake"/></svg></span> Bakeries and sweets</a>
-            <a href="#industries-food"><span class="icon-round"><svg class="icon" aria-hidden="true"><use href="#tone-pot"/></svg></span> Restaurants and cafes</a>
-            <a href="#industries-online"><span class="icon-round"><svg class="icon" aria-hidden="true"><use href="#tone-box"/></svg></span> Online stores</a>
-            <a href="#industries-service"><span class="icon-round"><svg class="icon" aria-hidden="true"><use href="#tone-case"/></svg></span> Services and enterprise</a>
-          </nav>
+          <nav class="industry-tabs" id="industry-tabs" aria-label="Business types"></nav>
         </div>
       </section>
-      <!-- ---------- Top and business types : END ---------- -->
+      <!-- ---------- Top and business cards : END ---------- -->
 
 
-      <!-- ---------- Business panels : START ---------- -->
+      <!-- ---------- Details of the chosen business : START ---------- -->
       <section class="industry">
         <div class="container">
-          <!-- Bakeries and sweets -->
-          <div class="industry-panel" id="panel-bakery">
+          <div class="industry-panel" id="industry-panel" aria-live="polite">
             <div class="card industry-problem">
-              <h2>Bakeries and sweets</h2>
-              <p>The phone rings while the counter is full. Bookings sit in a diary, and every branch counts stock its own way.</p>
-              <svg class="icon" aria-hidden="true"><use href="#tone-cake"/></svg>
+              <h2 id="industry-name"></h2>
+              <p id="industry-text"></p>
+              <a class="button" id="industry-book" href="#book">Book a demo</a>
+              <div id="industry-picture" aria-hidden="true"></div>
             </div>
             <div class="card">
               <h3>What runs it</h3>
-              <ul class="tick-list">
-                <li>Voice agent takes cake bookings in Urdu</li>
-                <li>Branch stock and supply chain in the ERP</li>
-                <li>Freshness check by packet photo</li>
-                <li>Loyalty points and birthday offers</li>
-              </ul>
+              <ul class="tick-list" id="industry-runs"></ul>
             </div>
             <div class="card industry-known">
               <h3>What makes it known</h3>
-              <ul class="tick-list">
-                <li>Boxes, bags and shop boards</li>
-                <li>Eid and wedding season campaigns</li>
-                <li>Online ordering website</li>
-              </ul>
+              <ul class="tick-list" id="industry-known"></ul>
             </div>
             <div class="button-row">
-              <a class="button" href="#book" data-type="Bakeries and sweets" data-interest="Karobar">Book a demo</a>
-              <a class="button button-line" href="#pricing">Good place to start: Karobar</a>
-            </div>
-          </div>
-
-          <!-- Restaurants and cafes -->
-          <div class="industry-panel" id="panel-food" hidden>
-            <div class="card industry-problem">
-              <h2>Restaurants and cafes</h2>
-              <p>Orders come from calls, DMs and walk-ins at once, and one late rider becomes a bad review.</p>
-              <svg class="dish" viewBox="0 0 200 200" aria-hidden="true"><use href="#food-karahi"/></svg>
-            </div>
-            <div class="card">
-              <h3>What runs it</h3>
-              <ul class="tick-list">
-                <li>Reservations and menu orders by voice or chat</li>
-                <li>Kitchen and rider timers</li>
-                <li>Order confirmations sent automatically</li>
-                <li>Alerts on negative comments</li>
-              </ul>
-            </div>
-            <div class="card industry-known">
-              <h3>What makes it known</h3>
-              <ul class="tick-list">
-                <li>Menu design and food shoots</li>
-                <li>Short videos</li>
-                <li>Launch campaigns for new branches</li>
-              </ul>
-            </div>
-            <div class="button-row">
-              <a class="button" href="#book" data-type="Restaurants and cafes" data-interest="Karobar">Book a demo</a>
-              <a class="button button-line" href="#pricing">Good place to start: Karobar</a>
-            </div>
-          </div>
-
-          <!-- Online stores -->
-          <div class="industry-panel" id="panel-online" hidden>
-            <div class="card industry-problem">
-              <h2>Online stores</h2>
-              <p>Customers ask "price?" at midnight. By morning they have bought from someone else.</p>
-              <svg class="icon" aria-hidden="true"><use href="#tone-box"/></svg>
-            </div>
-            <div class="card">
-              <h3>What runs it</h3>
-              <ul class="tick-list">
-                <li>Chatbot that answers and takes the order</li>
-                <li>Follow-up on incomplete orders</li>
-                <li>Order updates on every channel</li>
-                <li>Repeat-purchase reminders</li>
-              </ul>
-            </div>
-            <div class="card industry-known">
-              <h3>What makes it known</h3>
-              <ul class="tick-list">
-                <li>Store website and app</li>
-                <li>Product photos and catalogues</li>
-                <li>Ads measured against sales</li>
-              </ul>
-            </div>
-            <div class="button-row">
-              <a class="button" href="#book" data-type="Online stores" data-interest="Dukaan">Book a demo</a>
-              <a class="button button-line" href="#pricing">Good place to start: Dukaan</a>
-            </div>
-          </div>
-
-          <!-- Services and enterprise -->
-          <div class="industry-panel" id="panel-service" hidden>
-            <div class="card industry-problem">
-              <h2>Services and enterprise</h2>
-              <p>Inquiries live in five phones. Nobody knows who promised what to whom.</p>
-              <svg class="icon" aria-hidden="true"><use href="#tone-case"/></svg>
-            </div>
-            <div class="card">
-              <h3>What runs it</h3>
-              <ul class="tick-list">
-                <li>Every inquiry in one place</li>
-                <li>Service tickets with owners and deadlines</li>
-                <li>Team coordination and reporting</li>
-                <li>AI agents inside your current systems</li>
-              </ul>
-            </div>
-            <div class="card industry-known">
-              <h3>What makes it known</h3>
-              <ul class="tick-list">
-                <li>Brand identity and company profile</li>
-                <li>Website that brings inquiries</li>
-                <li>Content that builds trust</li>
-              </ul>
-            </div>
-            <div class="button-row">
-              <a class="button" href="#book" data-type="Services and enterprise" data-interest="Poora Karobar">Book a demo</a>
-              <a class="button button-line" href="#pricing">Good place to start: Poora Karobar</a>
+              <a class="button button-line" id="industry-plan" href="#pricing"></a>
             </div>
           </div>
         </div>
       </section>
-      <!-- ---------- Business panels : END ---------- -->
+      <!-- ---------- Details of the chosen business : END ---------- -->
 
     </div>
     <!-- ==================== PAGE 5. YOUR BUSINESS : END ==================== -->
@@ -7657,10 +7673,6 @@
               <label class="field">
                 Business type
                 <select id="book-type">
-                  <option>Bakeries and sweets</option>
-                  <option>Restaurants and cafes</option>
-                  <option>Online stores</option>
-                  <option>Services and enterprise</option>
                   <option>Not started yet</option>
                   <option>Something else</option>
                 </select>
@@ -7853,18 +7865,41 @@
       });
     });
 
-    // Business groups: one list is open at a time. On a phone a second tap closes it.
+    // Business groups: one list is open at a time. Without a button all lists close.
+    function openGroup(button) {
+      groupButtons.forEach(function (other) {
+        const row = other.parentElement;
+        const isOpen = other === button;
+
+        other.setAttribute('aria-expanded', isOpen);
+        row.classList.toggle('open', isOpen);
+        row.nextElementSibling.hidden = !isOpen;
+      });
+    }
+
+    let groupTimer = null;
+
     groupButtons.forEach(function (button) {
+      const row = button.parentElement;
+
+      // The arrow opens the list. On a phone a second tap closes it.
       button.addEventListener('click', function () {
         const isPhoneMenu = menuButton.offsetWidth > 0;
         const wasOpen = button.getAttribute('aria-expanded') === 'true';
 
-        groupButtons.forEach(function (other) {
-          const isOpen = other === button && !(isPhoneMenu && wasOpen);
+        openGroup(isPhoneMenu && wasOpen ? null : button);
+      });
 
-          other.setAttribute('aria-expanded', isOpen);
-          other.nextElementSibling.hidden = !isOpen;
-        });
+      // With a mouse the list opens on its own. The short wait lets the mouse cross other rows.
+      row.addEventListener('pointerenter', function (event) {
+        if (event.pointerType === 'mouse' && menuButton.offsetWidth === 0) {
+          groupTimer = setTimeout(function () {
+            openGroup(button);
+          }, 150);
+        }
+      });
+      row.addEventListener('pointerleave', function () {
+        clearTimeout(groupTimer);
       });
     });
 
@@ -8279,7 +8314,7 @@
         showLinkTab('product-tabs', 'product-panel', parts[1] || 'erp');
       }
       if (name === 'industries') {
-        showLinkTab('industry-tabs', 'industry-panel', parts[1] || 'bakery');
+        showIndustry(parts[1], parts[2]);
       }
       if (name !== 'home') {
         stopPlaying();
@@ -8288,9 +8323,12 @@
       if (isNewPage || address === name) {
         window.scrollTo(0, 0);
       }
+      if (name === 'industries' && parts[2]) {
+        showIndustryDetails();
+      }
     }
 
-    // Tabs that are links, used on Products and Your business.
+    // Tabs that are links, used on Products.
     function showLinkTab(tabsId, panelClass, name) {
       document.querySelectorAll('#' + tabsId + ' a').forEach(function (link) {
         const isOpen = link.getAttribute('href').endsWith('-' + name);
@@ -8357,6 +8395,391 @@
     showPlace(0);
 
     // ========== PAGE 2. START FROM ZERO : END ==========
+
+
+
+    // ========== PAGE 5. YOUR BUSINESS : START ==========
+
+    // Every business type is one entry here. Its card, its details and its line in the booking form are made from it.
+    // runs: What runs it   known: What makes it known   plan: a good place to start
+    const businessGroups = [
+      { id: 'food', name: 'Food & Hospitality', icon: 'pot' },
+      { id: 'retail', name: 'Retail & Wholesale', icon: 'shop' },
+      { id: 'ecommerce', name: 'E-Commerce & Online Business', icon: 'web' },
+      { id: 'making', name: 'Manufacturing & Production', icon: 'building' },
+      { id: 'supply', name: 'Distribution & Supply Chain', icon: 'box' },
+      { id: 'services', name: 'Services & Professional Businesses', icon: 'case' },
+      { id: 'special', name: 'Specialized Businesses', icon: 'tag' }
+    ];
+
+    const businesses = [
+
+      // ----- Food and Hospitality -----
+      {
+        id: 'restaurant', group: 'food', name: 'Restaurant & Cafe', icon: 'pot', dish: 'karahi',
+        text: 'Orders come from calls, DMs and walk-ins at once, and one late rider becomes a bad review.',
+        runs: ['Reservations and menu orders by voice or chat', 'Kitchen and rider timers', 'Order confirmations sent automatically', 'Alerts on negative comments'],
+        known: ['Menu design and food shoots', 'Short videos', 'Launch campaigns for new branches'],
+        plan: 'Karobar'
+      },
+      {
+        id: 'bakery', group: 'food', name: 'Bakery & Sweets', icon: 'cake', dish: 'chai',
+        text: 'The phone rings while the counter is full. Bookings sit in a diary, and every branch counts stock its own way.',
+        runs: ['Voice agent takes cake bookings in Urdu', 'Branch stock and supply chain in the ERP', 'Freshness check by packet photo', 'Loyalty points and birthday offers'],
+        known: ['Boxes, bags and shop boards', 'Eid and wedding season campaigns', 'Online ordering website'],
+        plan: 'Karobar'
+      },
+      {
+        id: 'fastfood', group: 'food', name: 'Fast Food & QSR', icon: 'burger', dish: 'bbq',
+        text: 'The rush lasts two hours. In those two hours calls are missed, deals are typed wrong and riders wait.',
+        runs: ['Calls and chats answered during the rush', 'Deals set once and used in every branch', 'Alerts when an order waits too long', 'Every bill connected to FBR'],
+        known: ['Deal posters and menu boards', 'Short videos of the food', 'Campaigns matched to sales'],
+        plan: 'Karobar'
+      },
+      {
+        id: 'cloudkitchen', group: 'food', name: 'Cloud Kitchen', icon: 'chef', dish: 'biryani',
+        text: 'Your kitchen lives on messages and calls. When a reply is late, the order goes to the next kitchen.',
+        runs: ['WhatsApp, Instagram and website orders in one list', 'Replies in Urdu or English, day and night', 'Kitchen and rider timers', 'One-tap reorders for regular customers'],
+        known: ['A brand people can remember', 'Packaging that travels well', 'Ordering website and food shoots'],
+        plan: 'Dukaan'
+      },
+      {
+        id: 'catering', group: 'food', name: 'Catering & Event Management', icon: 'cloche', dish: 'raita',
+        text: 'Dates, menus and advances live in a diary and ten chats. One forgotten detail is remembered by 300 guests.',
+        runs: ['Every inquiry in one place', 'Follow-up calls on quotes you sent', 'Customer history with past functions', 'Purchase and stock for each week in the ERP'],
+        known: ['Company profile and menu cards', 'Event photos and videos', 'Wedding season campaigns'],
+        plan: 'Karobar'
+      },
+      {
+        id: 'icecream', group: 'food', name: 'Ice Cream & Dessert Shops', icon: 'icecream', dish: 'raita',
+        text: 'Evenings are packed and stock melts away. At closing nobody is sure which flavour really sold.',
+        runs: ['Live sales by branch and by hour', 'Low-stock alerts before a flavour finishes', 'Deals and promotions from one screen', 'Loyalty points for regulars'],
+        known: ['Cups, tubs and shop boards', 'Summer launch campaigns', 'Videos made for Instagram'],
+        plan: 'Dukaan'
+      },
+
+      // ----- Retail and Wholesale -----
+      {
+        id: 'generalstore', group: 'retail', name: 'Small & General Store', icon: 'shop',
+        text: 'Sales, udhaar and stock live in one register and in your head. When you are not at the counter, nobody knows.',
+        runs: ['Sales and stock on your phone', 'Low-stock alerts before the shelf is empty', 'Home delivery orders on WhatsApp', 'A daily report at closing'],
+        known: ['A proper shop board', 'WhatsApp offers for your mohalla', 'A simple page with your number and location'],
+        plan: 'Dukaan'
+      },
+      {
+        id: 'supermarket', group: 'retail', name: 'Supermarket & Departmental Store', icon: 'cart',
+        text: 'Many counters, thousands of items and several floors. Small gaps in stock become big losses by month end.',
+        runs: ['Every counter on one system', 'Stock by store and branch', 'Promotions set once, applied everywhere', 'FBR invoice number and QR code on every bill'],
+        known: ['Weekly offer flyers and posts', 'Shelf and section branding', 'Campaigns matched to sales'],
+        plan: 'Poora Karobar'
+      },
+      {
+        id: 'grocery', group: 'retail', name: 'Grocery Store', icon: 'basket',
+        text: 'Families send long lists on WhatsApp. Someone has to read them, pack them and call back about what is missing.',
+        runs: ['Lists on WhatsApp become orders', 'Stock checked before you promise', 'Delivery list with addresses', 'Reminders for the monthly ration'],
+        known: ['Ration deals designed for WhatsApp', 'Bags and delivery labels', 'Online ordering page'],
+        plan: 'Dukaan'
+      },
+      {
+        id: 'pharmacy', group: 'retail', name: 'Pharmacy & Medical Store', icon: 'pill',
+        text: 'People call all day to ask if a medicine is available. Your pharmacist should be serving, not searching.',
+        runs: ['Live stock, branch by branch', 'Calls and messages about availability answered', 'Low-stock alerts for fast items', 'Home delivery with order tracking'],
+        known: ['A clean, trusted shop identity', 'Delivery offers on WhatsApp', 'A page with timings and location'],
+        plan: 'Karobar'
+      },
+      {
+        id: 'garments', group: 'retail', name: 'Garments & Clothing Store', icon: 'shirt',
+        text: '"Medium hai?" is asked a hundred times a day. The suit is in the other branch and nobody knows.',
+        runs: ['Stock by design, size and branch', 'Size and price questions answered in DMs', 'Season sale set once for every branch', 'Exchange and complaint tickets'],
+        known: ['Collection shoots and lookbooks', 'Eid and season campaigns', 'Tags, bags and window design'],
+        plan: 'Karobar'
+      },
+      {
+        id: 'electronics', group: 'retail', name: 'Electronics Store', icon: 'tv',
+        text: 'Customers compare five shops before they buy an AC. The shop that replies first and follows up gets the sale.',
+        runs: ['Price and model questions answered quickly', 'Follow-up calls to customers who asked', 'FBR-connected bill for every sale', 'Complaint tickets with an owner and a deadline'],
+        known: ['Product photos and price posts', 'Summer AC and fridge campaigns', 'A website with your models'],
+        plan: 'Karobar'
+      },
+      {
+        id: 'cosmetics', group: 'retail', name: 'Cosmetics & Beauty Store', icon: 'lipstick',
+        text: 'Shades, prices and "is this original?" fill your inbox every evening, just when the shop is busiest.',
+        runs: ['Shade and price questions answered in chat', 'Stock by shade and by branch', 'Repeat-purchase reminders', 'Loyalty points and birthday offers'],
+        known: ['Product photos and short videos', 'Gift boxes and bags', 'Wedding season campaigns'],
+        plan: 'Dukaan'
+      },
+      {
+        id: 'mobileshop', group: 'retail', name: 'Mobile & Accessories Shop', icon: 'mobile',
+        text: 'Rates move every week and everyone asks for the "final price". Small accessories vanish from the count.',
+        runs: ['One price list for the counter and the chatbot', 'Stock of phones and accessories together', 'FBR-connected bills', 'Repair jobs followed as tickets'],
+        known: ['Daily price posts', 'Launch campaigns for new phones', 'Shop board and counter design'],
+        plan: 'Dukaan'
+      },
+
+      // ----- E-Commerce and Online Business -----
+      {
+        id: 'onlinestore', group: 'ecommerce', name: 'Online E-Commerce Store', icon: 'web',
+        text: 'Customers ask "price?" at midnight. By morning they have bought from someone else.',
+        runs: ['Chatbot that answers and takes the order', 'Follow-up on incomplete orders', 'Order updates on every channel', 'Repeat-purchase reminders'],
+        known: ['Store website and app', 'Product photos and catalogues', 'Ads measured against sales'],
+        plan: 'Dukaan'
+      },
+      {
+        id: 'socialcommerce', group: 'ecommerce', name: 'Social Commerce (Facebook & Instagram)', icon: 'camera',
+        text: 'The comments are full of "price please". Every one you miss is a customer who was ready to buy.',
+        runs: ['Comments and DMs answered from one inbox', 'The chat moves to WhatsApp to close the order', 'Angry comments flagged to you', 'Orders in one list with a timer'],
+        known: ['Posts, reels and product shoots', 'A page that looks like a brand', 'Ads matched to the sales they bring'],
+        plan: 'Dukaan'
+      },
+      {
+        id: 'whatsappstore', group: 'ecommerce', name: 'WhatsApp Ordering Business', icon: 'chat',
+        text: 'Orders are buried between voice notes and good morning messages. Scrolling up is not a system.',
+        runs: ['Chats become orders with a name and an address', 'Menu and price list sent automatically', 'Order tracking inside the chat', 'Your team steps in whenever it is needed'],
+        known: ['A catalogue that looks good on a phone', 'Status posts every week', 'Broadcast offers your customers open'],
+        plan: 'Dukaan'
+      },
+      {
+        id: 'dropshipping', group: 'ecommerce', name: 'Dropshipping Business', icon: 'tag',
+        text: 'Cash on delivery orders come back when nobody confirms them. Each return eats the profit of the next sale.',
+        runs: ['Calls to confirm every order before it ships', 'Supplier orders followed in one list', 'Delivery updates to the customer', 'Reports on returned orders'],
+        known: ['Product pages that answer questions', 'Video ads for each product', 'Ad spend matched to real sales'],
+        plan: 'Karobar'
+      },
+      {
+        id: 'onlinewholesale', group: 'ecommerce', name: 'Online Wholesale Business', icon: 'boxes',
+        text: 'Shopkeepers ask for rates, minimum quantity and stock, again and again. Each answer takes you away from selling.',
+        runs: ['Rate list and minimum quantity sent in chat', 'Bulk orders booked against live stock', 'Every buyer\'s history in one profile', 'Follow-up calls to quiet buyers'],
+        known: ['Digital catalogue for shopkeepers', 'Website for bulk inquiries', 'Campaigns aimed at retailers'],
+        plan: 'Karobar'
+      },
+
+      // ----- Manufacturing and Production -----
+      {
+        id: 'foodfactory', group: 'making', name: 'Food Production & Manufacturing', icon: 'jar',
+        text: 'Purchase, production and dispatch each keep their own sheet. The numbers meet only when something is missing.',
+        runs: ['Raw material and finished stock in the ERP', 'Purchase orders prepared when stock is low', 'Packets checked by photo and time-code', 'Dealer orders in one list'],
+        known: ['Packaging and label design', 'Product launch campaigns', 'Company profile for distributors'],
+        plan: 'Poora Karobar'
+      },
+      {
+        id: 'garmentsfactory', group: 'making', name: 'Garments Manufacturing', icon: 'spool',
+        text: 'Cutting says done, stitching says waiting. The buyer calls and nobody has one answer.',
+        runs: ['Fabric and accessories stock in the ERP', 'Each order followed stage by stage', 'Alerts when a stage is late', 'Buyer updates sent on time'],
+        known: ['Company profile and sample book', 'Website for buyers', 'Factory photos and video'],
+        plan: 'Poora Karobar'
+      },
+      {
+        id: 'furniture', group: 'making', name: 'Furniture Manufacturing', icon: 'chair',
+        text: 'Each piece is made to order. Sizes sit in a notebook, and customers call every week to ask "kab milega?"',
+        runs: ['Orders saved with size, wood and photo', 'Customers updated at each stage', 'Wood, foam and polish stock in the ERP', 'Advance and balance on one record'],
+        known: ['Showroom and product shoots', 'Website with your designs', 'Wedding season campaigns'],
+        plan: 'Karobar'
+      },
+      {
+        id: 'packaging', group: 'making', name: 'Packaging & Printing', icon: 'printer',
+        text: 'Design changes come on WhatsApp, rates on the phone and approvals verbally. Then the wrong file is printed.',
+        runs: ['Every job with its size, rate and quantity', 'Customer approval saved before printing', 'Paper and ink stock in the ERP', 'Reminders for repeat jobs'],
+        known: ['Sample kit and rate card', 'Website with your past work', 'Campaigns aimed at food brands'],
+        plan: 'Karobar'
+      },
+      {
+        id: 'cosmeticsfactory', group: 'making', name: 'Cosmetics Manufacturing', icon: 'bottle',
+        text: 'The product is ready, but dealers want packaging, photos and proof that people ask for it.',
+        runs: ['Raw material and finished stock in the ERP', 'Dealer orders and payments on one record', 'Customer questions answered day and night', 'Complaints tracked until they are closed'],
+        known: ['Brand name, logo and packaging', 'Product shoots and videos', 'Campaigns that bring dealers'],
+        plan: 'Poora Karobar'
+      },
+      {
+        id: 'industrial', group: 'making', name: 'Industrial Manufacturing', icon: 'factory',
+        text: 'Inquiries, purchases and dispatch run on calls between departments. The owner becomes the messenger.',
+        runs: ['Stores and purchase in one ERP', 'Quotes followed up until there is an answer', 'Dispatch and invoices on one record', 'AI agents built around your own process'],
+        known: ['Company profile and catalogue', 'A website that brings inquiries', 'Exhibition stall and film'],
+        plan: 'Poora Karobar'
+      },
+      {
+        id: 'assembly', group: 'making', name: 'Assembly & Production Units', icon: 'gear',
+        text: 'Ninety-nine parts are here and one is not. You find out when the line stops.',
+        runs: ['Parts stock with low-stock alerts', 'Purchase orders prepared in time', 'Daily output reported on WhatsApp', 'Problems logged with an owner'],
+        known: ['Company profile', 'Product photos and manuals', 'Dealer campaigns'],
+        plan: 'Poora Karobar'
+      },
+
+      // ----- Distribution and Supply Chain -----
+      {
+        id: 'fmcg', group: 'supply', name: 'FMCG Distribution', icon: 'truck',
+        text: 'Order bookers write on paper, the office types it at night, and the van leaves with the wrong load.',
+        runs: ['Shop orders by call or WhatsApp', 'Stock and loading list from one ERP', 'Shop balances before the van leaves', 'Sales by route and by area'],
+        known: ['Posters and shelf material', 'Scheme announcements on WhatsApp', 'Company profile for new brands'],
+        plan: 'Poora Karobar'
+      },
+      {
+        id: 'wholesale', group: 'supply', name: 'Wholesale & Distribution', icon: 'box',
+        text: 'You sell hundreds of cartons a day on trust and phone calls. The balances are only as good as the register.',
+        runs: ['Buyer balances on one record', 'Live stock across godowns', 'FBR-connected invoices', 'Payment reminders by call or message'],
+        known: ['Rate lists that look professional', 'Website and catalogue for retailers', 'Company profile'],
+        plan: 'Poora Karobar'
+      },
+      {
+        id: 'warehouse', group: 'supply', name: 'Warehouse Management', icon: 'warehouse',
+        text: 'Stock is counted once a month and argued about for the rest. The guard\'s register is not a system.',
+        runs: ['Goods in and goods out, recorded once', 'Stock by godown and by client', 'Dispatch list with a timer', 'Daily stock report on WhatsApp'],
+        known: ['Company profile and site photos', 'A website that brings clients', 'Signs and location boards'],
+        plan: 'Poora Karobar'
+      },
+      {
+        id: 'importexport', group: 'supply', name: 'Import & Export Business', icon: 'globe',
+        text: 'Documents in email, rates on WhatsApp and the clearing agent on the phone. You hold it all together from memory.',
+        runs: ['Each shipment with its status and owner', 'Reminders before important dates', 'Landed stock goes into the ERP', 'Buyer inquiries answered in English or Urdu'],
+        known: ['Company profile for foreign buyers', 'An English website with your products', 'Product catalogue and photos'],
+        plan: 'Poora Karobar'
+      },
+      {
+        id: 'stockist', group: 'supply', name: 'Stockist & Dealership Management', icon: 'building',
+        text: 'Dealers call for stock, schemes and balances all day. Your team repeats the same answers.',
+        runs: ['Dealer questions answered by voice or chat', 'Targets and sales, dealer by dealer', 'Schemes announced to everyone at once', 'Orders and balances on one record'],
+        known: ['Dealer kit and shop boards', 'Dealer meet invites and videos', 'Campaigns in each dealer\'s city'],
+        plan: 'Poora Karobar'
+      },
+
+      // ----- Services and Professional Businesses -----
+      {
+        id: 'marketingagency', group: 'services', name: 'Digital Marketing Agency', icon: 'speaker',
+        text: 'Client work is on time. Your own leads, invoices and reports wait until the weekend.',
+        runs: ['Every lead in one inbox', 'Client tasks with owners and deadlines', 'Weekly campaign reports prepared for you', 'Approval before anything goes out'],
+        known: ['Your own brand and website', 'Case studies and proposals', 'Extra hands for shoots and videos'],
+        plan: 'Karobar'
+      },
+      {
+        id: 'softwarehouse', group: 'services', name: 'Software House & IT Company', icon: 'code',
+        text: 'Support requests come by call, email and WhatsApp. The developer who fixed it last time is on leave.',
+        runs: ['Support tickets with owners and deadlines', 'Inquiries answered while the team codes', 'AI agents inside your current systems', 'Client history in one profile'],
+        known: ['Company profile and portfolio', 'A website that brings inquiries', 'Content that builds trust'],
+        plan: 'Karobar'
+      },
+      {
+        id: 'designagency', group: 'services', name: 'Creative & Design Agency', icon: 'pen',
+        text: 'Briefs come in voice notes and revisions in screenshots. Half the day goes in finding the latest one.',
+        runs: ['Each brief saved as a job', 'Revisions and approvals in one place', 'Clients updated without being asked', 'Payment follow-ups by message'],
+        known: ['A portfolio website', 'Proposals that look like your work', 'Campaigns for your own name'],
+        plan: 'Dukaan'
+      },
+      {
+        id: 'consultancy', group: 'services', name: 'Consultancy Business', icon: 'case',
+        text: 'Inquiries live in five phones. Nobody knows who promised what to whom.',
+        runs: ['Every inquiry in one place', 'Service tickets with owners and deadlines', 'Team coordination and reporting', 'AI agents inside your current systems'],
+        known: ['Brand identity and company profile', 'Website that brings inquiries', 'Content that builds trust'],
+        plan: 'Poora Karobar'
+      },
+      {
+        id: 'repair', group: 'services', name: 'Repair & Maintenance Services', icon: 'wrench',
+        text: 'People call the next number if you do not pick up. Your technicians are on a ladder, not at a phone.',
+        runs: ['Calls answered and visits booked', 'Each job with its address and technician', 'Reminders for the next service', 'Complaints tracked until they are closed'],
+        known: ['Van, uniform and card design', 'A page with your services and areas', 'Season campaigns before summer'],
+        plan: 'Dukaan'
+      },
+
+      // ----- Specialized Businesses -----
+      {
+        id: 'auto', group: 'special', name: 'Automobile & Spare Parts', icon: 'car',
+        text: 'Thousands of parts and ten names for each one. The boy who knows every shelf is on leave today.',
+        runs: ['Parts stock by shelf and by branch', 'Availability and rates answered by call or chat', 'Workshop and buyer balances on one record', 'FBR-connected bills'],
+        known: ['Shop board and parts catalogue', 'Website for workshops', 'Offers sent to mechanics on WhatsApp'],
+        plan: 'Karobar'
+      }
+    ];
+
+    const industryTop = document.getElementById('industry-top');
+    const industryTabs = document.getElementById('industry-tabs');
+    const industryPanel = document.getElementById('industry-panel');
+    const bookTypes = document.getElementById('book-type');
+
+    function makeIcon(name) {
+      return `<svg class="icon" aria-hidden="true"><use href="#tone-${name}"/></svg>`;
+    }
+
+    function findBusinesses(groupId) {
+      return businesses.filter(function (business) {
+        return business.group === groupId;
+      });
+    }
+
+    // Puts every business type in the booking form, before "Not started yet".
+    const firstOption = bookTypes.firstElementChild;
+
+    businessGroups.forEach(function (group) {
+      const options = findBusinesses(group.id).map(function (business) {
+        return `<option>${business.name}</option>`;
+      });
+
+      firstOption.insertAdjacentHTML('beforebegin', `<optgroup label="${group.name}">${options.join('')}</optgroup>`);
+    });
+    bookTypes.selectedIndex = 0;
+
+    // Shows the page of one group with one card chosen.
+    // #industries-food opens the first card, #industries-food-bakery opens the bakery card.
+    function showIndustry(groupId, businessId) {
+      const group = businessGroups.find(function (item) {
+        return item.id === groupId;
+      }) || businessGroups[0];
+      const list = findBusinesses(group.id);
+      const business = list.find(function (item) {
+        return item.id === businessId;
+      }) || list[0];
+
+      // The cards at the top
+      document.getElementById('industry-group').textContent = group.name;
+      industryTabs.classList.toggle('one-row', list.length === 5 || list.length === 6);
+      industryTabs.innerHTML = list.map(function (item) {
+        return `
+          <a href="#industries-${group.id}-${item.id}" aria-current="${item === business}">
+            <span class="icon-round">${makeIcon(item.icon)}</span> ${item.name}
+          </a>
+        `;
+      }).join('');
+
+      // Food has its dishes at the sides, the other groups have their icon.
+      industryTop.querySelectorAll('.dish').forEach(function (picture, i) {
+        const dish = i === 0 ? '#food-karahi' : '#food-biryani';
+
+        picture.classList.toggle('top-icon', group.id !== 'food');
+        picture.firstElementChild.setAttribute('href', group.id === 'food' ? dish : '#tone-' + group.icon);
+      });
+
+      fillIndustry(business);
+    }
+
+    function makeList(items) {
+      return items.map(function (item) {
+        return `<li>${item}</li>`;
+      }).join('');
+    }
+
+    // Writes one business in the three cards.
+    function fillIndustry(business) {
+      const bookLink = document.getElementById('industry-book');
+
+      document.getElementById('industry-name').textContent = business.name;
+      document.getElementById('industry-text').textContent = business.text;
+      document.getElementById('industry-runs').innerHTML = makeList(business.runs);
+      document.getElementById('industry-known').innerHTML = makeList(business.known);
+      document.getElementById('industry-plan').textContent = 'Good place to start: ' + business.plan;
+      document.getElementById('industry-picture').innerHTML = business.dish
+        ? `<svg class="dish" viewBox="0 0 200 200"><use href="#food-${business.dish}"/></svg>`
+        : makeIcon(business.icon);
+
+      // "Book a demo" opens the form with this business chosen.
+      bookLink.dataset.type = business.name;
+      bookLink.dataset.interest = business.plan;
+    }
+
+    // After a card is chosen: if the details are too low on the screen, move down to them.
+    function showIndustryDetails() {
+      if (industryPanel.getBoundingClientRect().top > window.innerHeight * 0.7) {
+        industryPanel.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ========== PAGE 5. YOUR BUSINESS : END ==========
 
 
 
