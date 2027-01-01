@@ -508,6 +508,69 @@
       grid-column: 1 / -1;
     }
 
+    /* Your business: groups on the left, the open group's list on the right. */
+    .drop-business {
+      width: 720px;
+      padding-right: 378px;
+    }
+
+    .drop-business small {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .group-button {
+      display: grid;
+      grid-template-columns: 44px 1fr 16px;
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+      min-height: 56px;
+      padding: 6px 10px;
+      border: 0;
+      border-radius: 14px;
+      background: none;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: left;
+    }
+
+    .group-button:hover,
+    .group-button[aria-expanded="true"] {
+      background: #eff1f8;
+    }
+
+    .group-button .icon:last-child {
+      width: 16px;
+      height: 16px;
+      padding: 0;
+      background: none;
+      transform: rotate(-90deg);
+    }
+
+    .group-list {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: 354px;
+      padding: 10px;
+      border-radius: 14px;
+      background: #eff1f8;
+    }
+
+    .group-list a {
+      display: block;
+      min-height: 44px;
+      padding: 11px 14px;
+      font-weight: 600;
+    }
+
+    .group-list a:hover {
+      background: #c9ecea;
+    }
+
     .menu-button {
       display: none;
       place-items: center;
@@ -568,6 +631,25 @@
         width: auto;
         padding: 4px 0 12px;
         box-shadow: none;
+      }
+
+      /* On small screens each list opens under its own group. */
+      .drop-business {
+        display: block;
+      }
+
+      .group-list {
+        position: static;
+        width: auto;
+        margin: 4px 0 8px;
+      }
+
+      .group-button .icon:last-child {
+        transform: none;
+      }
+
+      .group-button[aria-expanded="true"] .icon:last-child {
+        transform: rotate(180deg);
       }
     }
 
@@ -4274,12 +4356,80 @@
       <nav class="menu" id="menu" aria-label="Main">
         <div class="drop">
           <button class="drop-button" type="button" aria-expanded="false">Your business <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
-          <div class="drop-list" hidden>
-            <a href="#zero"><svg class="icon" aria-hidden="true"><use href="#icon-bulb"/></svg> Start from zero</a>
-            <a href="#industries-bakery"><svg class="icon" aria-hidden="true"><use href="#icon-cake"/></svg> Bakeries and sweets</a>
-            <a href="#industries-food"><svg class="icon" aria-hidden="true"><use href="#icon-pot"/></svg> Restaurants and cafes</a>
-            <a href="#industries-online"><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg> Online stores</a>
-            <a href="#industries-service"><svg class="icon" aria-hidden="true"><use href="#icon-case"/></svg> Services and enterprise</a>
+          <div class="drop-list drop-business" hidden>
+            <a href="#zero"><svg class="icon" aria-hidden="true"><use href="#icon-bulb"/></svg> <span>Zero to Start <small>New Business Setup</small></span></a>
+
+            <!-- Food and Hospitality -->
+            <button class="group-button" type="button" aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="#icon-pot"/></svg> Food &amp; Hospitality <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <div class="group-list">
+              <a href="#industries-food">Restaurant &amp; Cafe</a>
+              <a href="#industries-bakery">Bakery &amp; Sweets</a>
+              <a href="#industries-food">Fast Food &amp; QSR</a>
+              <a href="#industries-food">Cloud Kitchen</a>
+              <a href="#industries-food">Catering &amp; Event Management</a>
+              <a href="#industries-food">Ice Cream &amp; Dessert Shops</a>
+            </div>
+
+            <!-- Retail and Wholesale -->
+            <button class="group-button" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-shop"/></svg> Retail &amp; Wholesale <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <div class="group-list" hidden>
+              <a href="#book" data-type="Something else">Small &amp; General Store</a>
+              <a href="#book" data-type="Something else">Supermarket &amp; Departmental Store</a>
+              <a href="#book" data-type="Something else">Grocery Store</a>
+              <a href="#book" data-type="Something else">Pharmacy &amp; Medical Store</a>
+              <a href="#book" data-type="Something else">Garments &amp; Clothing Store</a>
+              <a href="#book" data-type="Something else">Electronics Store</a>
+              <a href="#book" data-type="Something else">Cosmetics &amp; Beauty Store</a>
+              <a href="#book" data-type="Something else">Mobile &amp; Accessories Shop</a>
+            </div>
+
+            <!-- E-Commerce and Online Business -->
+            <button class="group-button" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-web"/></svg> E-Commerce &amp; Online Business <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <div class="group-list" hidden>
+              <a href="#industries-online">Online E-Commerce Store</a>
+              <a href="#industries-online">Social Commerce (Facebook &amp; Instagram)</a>
+              <a href="#industries-online">WhatsApp Ordering Business</a>
+              <a href="#industries-online">Dropshipping Business</a>
+              <a href="#industries-online">Online Wholesale Business</a>
+            </div>
+
+            <!-- Manufacturing and Production -->
+            <button class="group-button" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg> Manufacturing &amp; Production <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <div class="group-list" hidden>
+              <a href="#book" data-type="Something else">Food Production &amp; Manufacturing</a>
+              <a href="#book" data-type="Something else">Garments Manufacturing</a>
+              <a href="#book" data-type="Something else">Furniture Manufacturing</a>
+              <a href="#book" data-type="Something else">Packaging &amp; Printing</a>
+              <a href="#book" data-type="Something else">Cosmetics Manufacturing</a>
+              <a href="#book" data-type="Something else">Industrial Manufacturing</a>
+              <a href="#book" data-type="Something else">Assembly &amp; Production Units</a>
+            </div>
+
+            <!-- Distribution and Supply Chain -->
+            <button class="group-button" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg> Distribution &amp; Supply Chain <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <div class="group-list" hidden>
+              <a href="#book" data-type="Something else">FMCG Distribution</a>
+              <a href="#book" data-type="Something else">Wholesale &amp; Distribution</a>
+              <a href="#book" data-type="Something else">Warehouse Management</a>
+              <a href="#book" data-type="Something else">Import &amp; Export Business</a>
+              <a href="#book" data-type="Something else">Stockist &amp; Dealership Management</a>
+            </div>
+
+            <!-- Services and Professional Businesses -->
+            <button class="group-button" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-case"/></svg> Services &amp; Professional Businesses <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <div class="group-list" hidden>
+              <a href="#industries-service">Digital Marketing Agency</a>
+              <a href="#industries-service">Software House &amp; IT Company</a>
+              <a href="#industries-service">Creative &amp; Design Agency</a>
+              <a href="#industries-service">Consultancy Business</a>
+              <a href="#industries-service">Repair &amp; Maintenance Services</a>
+            </div>
+
+            <!-- Specialized Businesses -->
+            <button class="group-button" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-tag"/></svg> Specialized Businesses <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <div class="group-list" hidden>
+              <a href="#book" data-type="Something else">Automobile &amp; Spare Parts</a>
+            </div>
           </div>
         </div>
         <div class="drop">
@@ -6524,6 +6674,7 @@
     const menu = document.getElementById('menu');
     const menuButton = document.getElementById('menu-button');
     const dropButtons = document.querySelectorAll('.drop-button');
+    const groupButtons = document.querySelectorAll('.group-button');
 
     // Closes every list in the menu, except the one that is given.
     function closeDrops(except) {
@@ -6547,6 +6698,21 @@
         closeDrops(button);
         list.hidden = !list.hidden;
         button.setAttribute('aria-expanded', !list.hidden);
+      });
+    });
+
+    // Business groups: one list is open at a time. On a phone a second tap closes it.
+    groupButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        const isPhoneMenu = menuButton.offsetWidth > 0;
+        const wasOpen = button.getAttribute('aria-expanded') === 'true';
+
+        groupButtons.forEach(function (other) {
+          const isOpen = other === button && !(isPhoneMenu && wasOpen);
+
+          other.setAttribute('aria-expanded', isOpen);
+          other.nextElementSibling.hidden = !isOpen;
+        });
       });
     });
 
@@ -6871,7 +7037,7 @@
     // Every page is a div with the class "page". The address decides which one is open:
     // #products opens page-products, #products-fbr opens the FBR tab on it.
     const pages = document.querySelectorAll('.page');
-    const menuLinks = document.querySelectorAll('#menu a');
+    const menuLinks = document.querySelectorAll('#menu a:not([data-type])');
     let openPage = 'home';
 
     function showPage() {
@@ -6896,7 +7062,7 @@
 
       // Colour the menu button that holds the open page.
       dropButtons.forEach(function (button) {
-        const hasPage = button.nextElementSibling.querySelector(`a[href="#${name}"], a[href^="#${name}-"]`);
+        const hasPage = button.nextElementSibling.querySelector(`a[href="#${name}"]:not([data-type]), a[href^="#${name}-"]`);
         button.classList.toggle('current', hasPage !== null);
       });
 
